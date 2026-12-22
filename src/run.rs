@@ -109,13 +109,13 @@ fn process_reader(
     buffer: &mut [u8],
 ) -> std::io::Result<Stats> {
     loop {
-        let ammount = reader.read(buffer)?;
-        if ammount == 0 {
+        let amount = reader.read(buffer)?;
+        if amount == 0 {
             let mut stats = Stats::default();
             counter.output(&mut stats);
             return Ok(stats);
         } else {
-            counter.count(&buffer[..ammount])
+            counter.count(&buffer[..amount])
         }
     }
 }

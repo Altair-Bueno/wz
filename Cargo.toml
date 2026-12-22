@@ -25,10 +25,10 @@ strip = true
 wz-utf8 = { workspace = true }
 wz-core = { workspace = true }
 wz-conf = { workspace = true }
-wz-fmt  = { workspace = true }
+wz-fmt = { workspace = true }
 
 bumpalo = { workspace = true }
-rayon   = { workspace = true }
+rayon = { workspace = true }
 
 [workspace]
 members = ["crates/*"]
@@ -43,7 +43,9 @@ serde_json = "1.0.85"
 bytecount = "0.6.3"
 memchr = "2"
 
-wz-utf8 = { path = "crates/wz-utf8", version = "1.0.0", features = ["runtime-dispatch-simd"] }
+wz-utf8 = { path = "crates/wz-utf8", version = "1.0.0", features = [
+  "runtime-dispatch-simd",
+] }
 wz-core = { path = "crates/wz-core", version = "1.0.0" }
 wz-conf = { path = "crates/wz-conf", version = "1.0.0" }
 wz-fmt = { path = "crates/wz-fmt", version = "1.0.0" }
@@ -60,10 +62,4 @@ features = ["derive"]
 [workspace.dependencies.clap]
 version = "4.0"
 default-features = false
-features = [
-  "std",
-  "color",
-  "suggestions",
-  "derive",
-  "wrap_help"
-]
+features = ["std", "color", "suggestions", "derive", "wrap_help"]

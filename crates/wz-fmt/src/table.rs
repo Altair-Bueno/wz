@@ -58,11 +58,7 @@ impl From<Result<Stats, String>> for Either {
 impl Output for Table {
     type Options = TableOptions;
     type Error = std::io::Error;
-    fn to_writer<W: Write>(
-        mut self,
-        options: Self::Options,
-        mut writter: W,
-    ) -> std::io::Result<()> {
+    fn to_writer<W: Write>(mut self, options: Self::Options, mut writer: W) -> std::io::Result<()> {
         let width = None
             .or_else(|| Some(terminal_size::terminal_size()?.0 .0 as _))
             .unwrap_or(80);
@@ -81,7 +77,7 @@ impl Output for Table {
             TableStyle::Extended => table.with(Style::extended()).to_string(),
         };
 
-        writter.write_all(string.as_bytes())
+        writer.write_all(string.as_bytes())
     }
 }
 
