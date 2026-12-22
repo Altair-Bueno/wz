@@ -1,0 +1,6 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "proseWrap": "preserve",
+  "ignorePatterns": ["crates/wz-utf8/tests/resources/", "README.md"]
+}

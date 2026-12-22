@@ -12,11 +12,11 @@ runtime-dispatch-simd = ["bytecount/runtime-dispatch-simd"]
 # generic-simd = ["bytecount/generic-simd"]
 
 [dependencies]
-wz-core   = { workspace = true }
+wz-core = { workspace = true }
 bytecount = { workspace = true }
-memchr    = { workspace = true }
+memchr = { workspace = true }
 
 [dev-dependencies]
 criterion = { workspace = true }
 speculoos = { workspace = true }
-rstest    = { workspace = true }
+rstest = { workspace = true }

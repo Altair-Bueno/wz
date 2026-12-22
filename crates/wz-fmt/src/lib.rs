@@ -10,7 +10,7 @@ pub type Message = (String, Result<Stats, String>);
 pub trait Output {
     type Options;
     type Error;
-    fn to_writer<W: Write>(self, options: Self::Options, writter: W) -> Result<(), Self::Error>;
+    fn to_writer<W: Write>(self, options: Self::Options, writer: W) -> Result<(), Self::Error>;
 }
 
 use std::{

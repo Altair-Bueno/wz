@@ -19,8 +19,8 @@ pub struct Json {
 impl Output for Json {
     type Options = ();
     type Error = serde_json::Error;
-    fn to_writer<W: Write>(self, _: Self::Options, writter: W) -> serde_json::Result<()> {
-        serde_json::to_writer(writter, &self)
+    fn to_writer<W: Write>(self, _: Self::Options, writer: W) -> serde_json::Result<()> {
+        serde_json::to_writer(writer, &self)
     }
 }
 

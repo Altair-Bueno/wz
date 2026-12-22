@@ -1,0 +1,2 @@
+[files]
+extend-exclude = ["crates/wz-utf8/tests/resources/"]
