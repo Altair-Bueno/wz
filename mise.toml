@@ -9,7 +9,7 @@ cargo-deny = "0.22"
 typos = "1.53"
 
 [tools.rust]
-version = "1.100"
+version = "1.101"
 components = "clippy,rustfmt,rust-analyzer"
 mr_boxington = true
 
