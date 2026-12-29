@@ -2,7 +2,7 @@
 
 # Wortzahl! Count words **fast**
 
-`wz` is a faster alternative to GNU wc with UTF8 support and human readable
+`wz` is a faster alternative to GNU wc with Unicode support and human-readable
 output, written in Rust
 
 ![wz](resources/wz.png)
@@ -34,8 +34,10 @@ $ wz *(.) --output json | jq .total.lines
 
 ## Multiple encoding support
 
-Characters and line lengths are count using UTF8 or UTF16[^1] encoding,
-meaning that files with non ASCII characters are count correctly
+UTF-8 is the default. Use `--encoding utf16le` or `--encoding utf16be` to
+count UTF-16 files in the corresponding byte order. A leading byte order mark
+is included in the byte count. Character and line-length counts start after it.
+Malformed input units count as replacement characters.
 
 ## Multiple line breaks support
 
@@ -56,6 +58,5 @@ Run `wz --help` to see the full list of options
 
 [rayon]: https://crates.io/crates/rayon
 
-[^1]: UTF16 support coming later
 
 <!-- cargo-sync-readme end -->
