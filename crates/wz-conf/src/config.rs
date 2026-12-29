@@ -82,7 +82,10 @@ impl From<LineBreak> for u8 {
 pub enum Encoding {
     #[default]
     UTF8,
-    //UTF16,
+    #[value(name = "utf16le")]
+    Utf16Le,
+    #[value(name = "utf16be")]
+    Utf16Be,
 }
 
 /// Supported output formats

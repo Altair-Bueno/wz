@@ -80,3 +80,23 @@ impl Builder for BuilderUtf8 {
         counter
     }
 }
+
+#[derive(Debug, Clone)]
+pub struct BuilderUtf16(pub Filter, pub wz_utf16::ByteOrder);
+
+impl Builder for BuilderUtf16 {
+    fn build<'bump>(&self, bump: &'bump bumpalo::Bump) -> &'bump mut dyn Counter<Stats> {
+        let Self(options, order) = self;
+        bump.alloc(wz_utf16::Utf16::new(
+            *order,
+            options.newline,
+            wz_utf16::Metrics {
+                bytes: options.bytes,
+                characters: options.characters,
+                lines: options.lines,
+                words: options.words,
+                max_line_length: options.max_line_length,
+            },
+        ))
+    }
+}
